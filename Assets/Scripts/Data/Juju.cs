@@ -81,7 +81,7 @@ public class Juju
                     }
 
                     // "c3,c5,c6" → ["c3","c5","c6"] (공백/빈 토큰 제거)
-                    string[] tokens = addingCard.Split(',');
+                    string[] tokens = addingCard.Split('#');
                     List<string> options = new List<string>(tokens.Length);
                     for (int i = 0; i < tokens.Length; i++)
                     {

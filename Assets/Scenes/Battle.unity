@@ -17534,6 +17534,7 @@ GameObject:
   - component: {fileID: 1296300288}
   - component: {fileID: 1296300287}
   - component: {fileID: 1296300290}
+  - component: {fileID: 1296300291}
   m_Layer: 5
   m_Name: "\uD234\uD301\uD2B8\uB9AC\uAC70"
   m_TagString: Untagged
@@ -17642,6 +17643,23 @@ MonoBehaviour:
   ptText: {fileID: 1087696704}
   tooltiptriggerDis: {fileID: 1296300287}
   previewImage: {fileID: 2069219082}
+--- !u!114 &1296300291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296300285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da9e94db0c322f247916ed0f64aa34b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  castingUI: {fileID: 1296300290}
+  resolverBehaviour: {fileID: 0}
+  fallbackEntries: []
+  respectInputGate: 1
+  rangeColor: {r: 1, g: 0.92, b: 0.16, a: 1}
 --- !u!1 &1319478947
 GameObject:
   m_ObjectHideFlags: 0

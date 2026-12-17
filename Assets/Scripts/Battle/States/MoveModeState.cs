@@ -168,7 +168,9 @@ public class MoveModeState : MonoBehaviour
                 if (currentTile != selectedTile)
                     hoveredObj.GetComponent<SpriteRenderer>().color = Color.yellow;
 
-                distance = currentTile.cost;
+
+                //이동 코스트 2배여 
+                distance = currentTile.cost * 2;
                 if (alim)
                     alim.GetComponent<TextMeshProUGUI>().text = $"이동까지 {distance} 행동 소모";
 

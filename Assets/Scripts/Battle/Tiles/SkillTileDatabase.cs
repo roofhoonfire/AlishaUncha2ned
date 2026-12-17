@@ -85,6 +85,17 @@ public static class SkillTileDatabase
               new(2 ,-1, -1),
                 new(3, -1, -2),
                 new(3,-3,0),
-        }
+        },
+
+                 //공방일체랑 무모한작전
+                    new List<Vector3Int> {new Vector3Int(1, -1, 0),
+            new Vector3Int(2, -2, 0),
+            new Vector3Int(1, -2, 1),
+            new Vector3Int(2, -1, -1),
+            new Vector3Int(3, -3, 0),
+
+                    }
+        ,
+
     };
 }

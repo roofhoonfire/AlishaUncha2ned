@@ -81,7 +81,7 @@ public class Bound
 
             case BoundType.CardUsedShouldBe: //¾ÈµÊ
                 var cusb = playerData[actorNum].constraintStats.actionUsedHowmany;
-                if (cusb == amount)
+                if (cusb >= amount)
                     return true;
                 else return false;
 

@@ -30,6 +30,8 @@ public class CardHoverPop : MonoBehaviour,
     private Tween _scaleTween;
     private Canvas _tempCanvas;
     private bool _isHovering;
+    [Header("Colors")]
+    [SerializeField] private Color rangeColor = new Color(1f, 0.92f, 0.16f, 1f); // 따뜻한 노랑
 
     void Awake()
     {
@@ -142,19 +144,19 @@ public class CardHoverPop : MonoBehaviour,
         else if (tileType == 0)
         {
             // 6방향 모두 칠하기(파랑) + 글로우
-            var colored = PreviewDirectionalShapeAllSix(zoneIndex, curIndex, Color.cyan);
+            var colored = PreviewDirectionalShapeAllSix(zoneIndex, curIndex, rangeColor);
 
             // ★ 글로우 적용
             var glowSet = new HashSet<int>(colored);
-            GridManagement.Instance.ShowGlowForIndices(glowSet, Color.cyan);
+            GridManagement.Instance.ShowGlowForIndices(glowSet, rangeColor);
         }
         else if (tileType >= 1 && tileType <= 10)
         {
             // 리처블 칠하기(파랑)
             GridManagement.Instance.HighlightReachableTilesFrom(
                 curIndex,
-                tileType,
-                Color.cyan,
+                tileType,       
+                rangeColor,
                 "Skill"
             );
 
@@ -166,7 +168,7 @@ public class CardHoverPop : MonoBehaviour,
                 if (t != null && t.canMove) glowSet.Add(kv.Key);
             }
             GridManagement.Instance.HideAllGlow();
-            GridManagement.Instance.ShowGlowForIndices(glowSet, Color.cyan);
+            GridManagement.Instance.ShowGlowForIndices(glowSet, rangeColor);
         }
         else if (tileType >= 11)
         {
@@ -174,7 +176,7 @@ public class CardHoverPop : MonoBehaviour,
             GridManagement.Instance.HighlightReachableTilesFrom(
                 curIndex,
                 tileType,            // 내부에서 길이 = tileType - 10
-                Color.cyan,
+                rangeColor,
                 "LinearSkill"
             );
 
@@ -186,7 +188,7 @@ public class CardHoverPop : MonoBehaviour,
                 if (t != null && t.canMove) glowSet.Add(kv.Key);
             }
             GridManagement.Instance.HideAllGlow();
-            GridManagement.Instance.ShowGlowForIndices(glowSet, Color.cyan);
+            GridManagement.Instance.ShowGlowForIndices(glowSet, rangeColor  );
         }
     }
 

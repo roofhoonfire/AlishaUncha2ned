@@ -61,11 +61,7 @@ public class CardAction : MonoBehaviour
         Overmind.Instance.actionQueue.Add((0, Blindoff, actualClock));
 
         // 정렬
-        Overmind.Instance.actionQueue.Sort((a, b) =>
-            a.remainingCost != b.remainingCost
-                ? a.remainingCost.CompareTo(b.remainingCost)
-                : a.action.nthaction.CompareTo(b.action.nthaction)
-        );
+        Overmind.Instance.SortActionQueue();
     }
     public void StartDot_Stun_Recovery(int ActorNum, int amount)
     {
@@ -95,11 +91,7 @@ public class CardAction : MonoBehaviour
         Overmind.Instance.actionQueue.Add((0, StunRecover, actualClock));
 
         // 정렬
-        Overmind.Instance.actionQueue.Sort((a, b) =>
-            a.remainingCost != b.remainingCost
-                ? a.remainingCost.CompareTo(b.remainingCost)
-                : a.action.nthaction.CompareTo(b.action.nthaction)
-        );
+        Overmind.Instance.SortActionQueue();
     }
 
     public void Make_Op_Burn(int hOpActorNum, int amount)
@@ -129,11 +121,7 @@ public class CardAction : MonoBehaviour
             Overmind.Instance.actionQueue.Add((0, burn, clock));
         }
 
-        Overmind.Instance.actionQueue.Sort((a, b) =>
-            a.remainingCost != b.remainingCost
-                ? a.remainingCost.CompareTo(b.remainingCost)
-                : a.action.nthaction.CompareTo(b.action.nthaction)
-        );
+        Overmind.Instance.SortActionQueue();
     }
 
     public void StunOp( int amount, int hOpActorNum)
@@ -166,11 +154,7 @@ public class CardAction : MonoBehaviour
       //  stun.effects.Add(new CardEffect(HookType.Activate, EffectType.StunRecovery, 0, 0));
         
         Overmind.Instance.actionQueue.Add((hOpActorNum, stun, amount));
-        Overmind.Instance.actionQueue.Sort((a, b) =>
-            a.remainingCost != b.remainingCost
-                ? a.remainingCost.CompareTo(b.remainingCost)
-                : a.action.nthaction.CompareTo(b.action.nthaction)
-        );
+        Overmind.Instance.SortActionQueue();
 
         StartDot_Stun_Recovery(hOpActorNum, amount);
         if (PhotonNetwork.IsMasterClient)
@@ -198,10 +182,7 @@ public class CardAction : MonoBehaviour
             }
         }
 
-        Overmind.Instance.actionQueue.Sort((a, b) =>
-            a.remainingCost != b.remainingCost
-                ? a.remainingCost.CompareTo(b.remainingCost)
-                : a.action.nthaction.CompareTo(b.action.nthaction));
+        Overmind.Instance.SortActionQueue();
     }
     public void Add_Defense_Op_intheQ(int hActorNum, int amount)
     {
@@ -272,11 +253,7 @@ public class CardAction : MonoBehaviour
         }
 
         // 정렬
-        Overmind.Instance.actionQueue.Sort((a, b) =>
-            a.remainingCost != b.remainingCost
-                ? a.remainingCost.CompareTo(b.remainingCost)
-                : a.action.nthaction.CompareTo(b.action.nthaction)
-        );
+        Overmind.Instance.SortActionQueue();
     }
     public void StartDot_Stealth_Off(int hActorNum, int amount)
     {
@@ -304,11 +281,7 @@ public class CardAction : MonoBehaviour
             Overmind.Instance.actionQueue.Add((0, stealthoff, actualClock));
         
         // 정렬
-        Overmind.Instance.actionQueue.Sort((a, b) =>
-            a.remainingCost != b.remainingCost
-                ? a.remainingCost.CompareTo(b.remainingCost)
-                : a.action.nthaction.CompareTo(b.action.nthaction)
-        );
+        Overmind.Instance.SortActionQueue();
     }
     public void FlagOff(int actorNum, ActionData myaction, int amount)
     {

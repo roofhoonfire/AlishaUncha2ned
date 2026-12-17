@@ -1,6 +1,6 @@
 #code,type,name,sprite,animation,addingCard,boundPoint,onlyOnce,require,isUsed,cardText
 j1,handAdd,마무리 일격,Juju/Juju_finalblow,,c7,1,0,none,,메인 액션에 피해를 10추가하는 “마무리 일격”을 손 패에 추가합니다
-j2,handAddRan,속임수 주사위,Juju/Juju_dice,,"cd1,cd2,cd3,cd4,cd5,cd6",2,0,none,,캐스팅을 랜덤하게 조절하는 “속임수 주사위”를 손패에 추가합니다
+j2,handAddRan,속임수 주사위,Juju/Juju_dice,,cd1#cd2#cd3#cd4#cd5#cd6,2,0,none,,캐스팅을 랜덤하게 조절하는 “속임수 주사위”를 손패에 추가합니다
 j3,handAdd,기어업,Juju/Juju_rush,,c10,2,0,none,,“기어업” 카드를 손 패에 추가합니다
 j4,Reinforce,전광석화,Juju/Juju_Pikachu,,,2,1,none,,이제 부터 이동하는데 더 이상 캐스팅이 소요되지 않습니다
 j5,handAdd,술법 두루마리,Juju/Juju_Jutsu,,c15,2,0,none,,바꿔치기 술법의 두루마리를 손 패에 추가합니다

@@ -1,0 +1,7 @@
+{
+  "name": "com.wildgunmans.card-battle",
+  "version": "1.0.0",
+  "displayName": "Wild Gunmans Card Battle",
+  "description": "Engine-independent card data, action values, turn timing and card text for Alisha and Noii.",
+  "unity": "2022.3"
+}

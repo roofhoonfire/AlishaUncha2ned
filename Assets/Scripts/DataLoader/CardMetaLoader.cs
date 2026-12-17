@@ -1,3 +1,4 @@
+using WildGunmans.CardBattle;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -44,33 +45,31 @@ public static class CardMetaDatabase // 이름은 데이터 베이스지만 실제 메타 데이�
 
     private static Card ParseLine(string line, int lineNumber)
     {
-        var cols = line.Split(',');
-        if (cols.Length < 14) // damage 추가로 총 14개 필요
+        if (!CardRow.TryParse(line, out var row, out var columns))
         {
-            Debug.LogWarning($"[CardCSVLoader] {lineNumber}번째 줄 열 부족: {cols.Length}개");
+            Debug.LogWarning($"[CardCSVLoader] Row {lineNumber}: expected at least 14 columns, got {columns}.");
             return null;
         }
 
         try
         {
-            string cardTextRaw = cols.Length > 14 ? string.Join(",", cols.Skip(14)) : string.Empty;
             return new Card
             {
-                code = cols[0].Trim(),
-                cardType = TryParseInt(cols[1], 0),
-                name = cols[2].Trim(),
-                sprite = LoadSprite(cols[3]),
-                animations = LoadAnimations(cols[4]),
-                actionClock = TryParseInt(cols[5], 0),
-                rumblePoint = TryParseInt(cols[6], 0),
-                damage = TryParseInt(cols[7], 0),
-                defense = TryParseInt(cols[8], 0),
-                disappear = TryParseInt(cols[9], 0),
-                mana = TryParseInt(cols[10], 0),
-                tileType = TryParseInt(cols[11], 0),
-                zoneIndex = TryParseInt(cols[12], 0),
-                energy = TryParseInt(cols[13], 0),
-                cardText = cardTextRaw.Trim(),  // 원문 템플릿 그대로 저장(개행은 표시 시 변환)
+                code = row.Code,
+                cardType = row.CardType,
+                name = row.Name,
+                sprite = LoadSprite(row.SpritePath),
+                animations = LoadAnimations(row.AnimationPaths),
+                actionClock = row.Stats.Clock,
+                rumblePoint = row.Stats.Rumble,
+                damage = row.Stats.Damage,
+                defense = row.Stats.Defense,
+                disappear = row.Disappear,
+                mana = row.Mana,
+                tileType = row.Variant,
+                zoneIndex = row.ZoneIndex,
+                energy = row.Energy,
+                cardText = row.Text,
             };
         }
         catch (Exception e)
@@ -123,7 +122,4 @@ public static class CardMetaDatabase // 이름은 데이터 베이스지만 실제 메타 데이�
 
         return clip;
     }
-
-    private static int TryParseInt(string s, int def) =>
-        int.TryParse(s.Trim(), out var v) ? v : def;
 }

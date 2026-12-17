@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using WildGunmans.CardBattle;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Photon.Pun;
@@ -607,11 +608,8 @@ public class Overmind : MonoBehaviourPunCallbacks
 
 
         }
-        actionQueue.Sort((a, b) =>
-            a.remainingCost != b.remainingCost
-                ? a.remainingCost.CompareTo(b.remainingCost)
-                : a.action.nthaction.CompareTo(b.action.nthaction)
-        ); pendingSelections.Clear();
+        SortActionQueue();
+        pendingSelections.Clear();
 
 
     }
@@ -712,7 +710,8 @@ public class Overmind : MonoBehaviourPunCallbacks
 
 
                 //readyCount 0이면 다시 continue로 코드 추가하깅 ㅎ
-                if(readyCount == 0)
+                var readyMode = BattleRules.Classify(readyCount);
+                if (readyMode == ReadyMode.Wait)
                 {
                     continue;
                 }
@@ -722,7 +721,7 @@ public class Overmind : MonoBehaviourPunCallbacks
 
 
                 //경우  1 : 쇼다운
-                if (readyCount > 1)
+                if (readyMode == ReadyMode.Showdown)
                 {
                     //액션 발동 되는 곳1
                     yield return ShowDown();
@@ -761,11 +760,7 @@ public class Overmind : MonoBehaviourPunCallbacks
 
                             InitActionBeforeInsert(newSel.action, actorNum);
                             actionQueue.Add((actorNum, newSel.action, newSel.cost));
-                            actionQueue.Sort((a, b) =>
-                                a.remainingCost != b.remainingCost
-                                    ? a.remainingCost.CompareTo(b.remainingCost)
-                                    : a.action.nthaction.CompareTo(b.action.nthaction)
-                            );
+                            SortActionQueue();
 
                             continue;
                         }
@@ -850,11 +845,7 @@ public class Overmind : MonoBehaviourPunCallbacks
                     pendingSelections.Remove(ttTuple.actorNumber);
                     InitActionBeforeInsert(selNew.action, ttTuple.actorNumber);
                     actionQueue.Add((ttTuple.actorNumber, selNew.action, selNew.cost));
-                    actionQueue.Sort((a, b) =>
-                        a.remainingCost != b.remainingCost
-                            ? a.remainingCost.CompareTo(b.remainingCost)
-                            : a.action.nthaction.CompareTo(b.action.nthaction)
-                    );
+                    SortActionQueue();
                 }
             }
         }
@@ -1982,19 +1973,15 @@ public class Overmind : MonoBehaviourPunCallbacks
     //액션결과 렌더링하는 함수.. 큭큭..
 
 
-    private void TimeGoesOn()
-    {
-        //actionqueue에서 발동되는 액션만큼의 remainingcost를 소모하는 함수
-        // 정렬되있응께 맨 앞놈이 Min코스트
-        int minCost = actionQueue[0].remainingCost;
-        if (minCost == 0)
-            return;
-        for (int i = 0; i < actionQueue.Count; i++)
-            actionQueue[i] = (actionQueue[i].actorNumber,
-                              actionQueue[i].action,
-                              actionQueue[i].remainingCost - minCost);
+    private static readonly ActionTimeline<(int actorNumber, ActionData action, int remainingCost)> Timeline =
+        new ActionTimeline<(int actorNumber, ActionData action, int remainingCost)>(
+            entry => entry.remainingCost,
+            entry => entry.action.nthaction,
+            (entry, next) => (entry.actorNumber, entry.action, next));
 
-    }
+    internal void SortActionQueue() => Timeline.Sort(actionQueue);
+
+    private void TimeGoesOn() => Timeline.AdvanceFromHead(actionQueue);
    
     void OnDestroy()
     {
